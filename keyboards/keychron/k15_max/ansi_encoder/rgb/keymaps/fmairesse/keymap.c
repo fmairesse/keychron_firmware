@@ -148,8 +148,8 @@ tap_dance_action_t tap_dance_actions[] = {
 #pragma endregion Key aliases
 
 #pragma region Combos
-const uint16_t PROGMEM boot_combo🍏[] = {KC_LCTL, KC_ESC, T2LFT🍏, COMBO_END};
-const uint16_t PROGMEM boot_combo🪟[] = {KC_LWIN, KC_ESC, T2LFT🪟, COMBO_END};
+const uint16_t PROGMEM boot_combo🍏[] = {KC_LCTL, KC_ESC, T2RGT, COMBO_END};
+const uint16_t PROGMEM boot_combo🪟[] = {KC_LWIN, KC_ESC, T2RGT, COMBO_END};
 const uint16_t PROGMEM caps_combo🪟[] = {_D🪟, _K🪟, COMBO_END};
 const uint16_t PROGMEM caps_combo🍏[] = {_D🍏, _K🍏, COMBO_END};
 
