@@ -106,11 +106,12 @@ tap_dance_action_t tap_dance_actions[] = {
 #define _G🍏     LCTL_T(KC_G)
 
 // Right alphas
+// Using left mods for Mac because using hidutil to swap right cmd and right option
 #define _H🪟     LWIN_T(KC_H) // left Win so that Ubuntu triggers "mission control"
 #define _H🍏     RCTL_T(KC_H)
 #define _J       RSFT_T(KC_J)
 #define _K🪟     RCTL_T(KC_K)
-#define _K🍏     RCMD_T(KC_K)
+#define _K🍏     LCMD_T(KC_K)
 #define _L       LALT_T(KC_L)
 
 #pragma region Thumbs
@@ -120,9 +121,12 @@ tap_dance_action_t tap_dance_actions[] = {
 #define T2LFT🍏  LT(MAC_NAV, KC_SPC)
 #define T3LFT🪟  MO(WIN_FN)
 #define T3LFT🍏  MO(MAC_FN)
-#define T2RGT    RALT_T(KC_SPC)
-#define T1RGT    RALT_T(KC_BSPC)
-#define T0RGT🍏  RCMD_T(KC_DEL)
+// Using left mods for Mac because using hidutil to swap right cmd and right option
+#define T2RGT🍏  LALT_T(KC_SPC)
+#define T2RGT🪟  RALT_T(KC_SPC)
+#define T1RGT🍏  LALT_T(KC_BSPC)
+#define T1RGT🪟  RALT_T(KC_BSPC)
+#define T0RGT🍏  LCMD_T(KC_DEL)
 #define T0RGT🪟  RCTL_T(KC_DEL)
 #pragma endregion Thumbs
 
@@ -148,8 +152,8 @@ tap_dance_action_t tap_dance_actions[] = {
 #pragma endregion Key aliases
 
 #pragma region Combos
-const uint16_t PROGMEM boot_combo🍏[] = {KC_LCTL, KC_ESC, T2RGT, COMBO_END};
-const uint16_t PROGMEM boot_combo🪟[] = {KC_LWIN, KC_ESC, T2RGT, COMBO_END};
+const uint16_t PROGMEM boot_combo🍏[] = {KC_LCTL, KC_ESC, T2RGT🍏, COMBO_END};
+const uint16_t PROGMEM boot_combo🪟[] = {KC_LWIN, KC_ESC, T2RGT🪟, COMBO_END};
 const uint16_t PROGMEM caps_combo🪟[] = {_D🪟, _K🪟, COMBO_END};
 const uint16_t PROGMEM caps_combo🍏[] = {_D🍏, _K🍏, COMBO_END};
 
@@ -189,7 +193,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         MC_2,      TAB🍏,     KC_Q,      KC_W,      KC_E,      KC_R,      KC_T,      KC_Y,      KC_U,      KC_I,      KC_O,      KC_P,      KC_LBRC,   KC_RBRC,   KC_BSLS,              HOME🍏,
         KC_CAPS,   KC_ESC,    KC_A,      _S,        _D🍏,      _F,        _G🍏,      _H🍏,      _J,        _K🍏,      _L,        KC_SCLN,   KC_QUOT,              KC_ENT,               END🍏,
         KC_LNPAD,  KC_LSFT,              KC_Z,      KC_X,      KC_C,      KC_V,      KC_B,      KC_NUBS,   KC_N,      KC_M,      KC_COMM,   KC_DOT,    KC_SLSH,   KC_RSFT,   KC_UP,
-        KC_MCTRL,  KC_LCTL,   KC_LALT,              T1LFT🍏,   T2LFT🍏,   T3LFT🍏,                         T2RGT,                T1RGT,     T0RGT🍏,              KC_LEFT,   KC_DOWN,   KC_RGHT
+        KC_MCTRL,  KC_LCTL,   KC_LALT,              T1LFT🍏,   T2LFT🍏,   T3LFT🍏,                         T2RGT🍏,              T1RGT🍏,   T0RGT🍏,              KC_LEFT,   KC_DOWN,   KC_RGHT
     ),
     [WIN_BASE] = LAYOUT_ansi_90(
         KC_MUTE,   KC_ESC,    KC_F1,     KC_F2,     KC_F3,     KC_F4,     KC_F5,     KC_F6,     KC_F7,     KC_F8,     KC_F9,     KC_F10,    KC_F11,    KC_F12,    KC_INS,               KC_DEL,
@@ -197,7 +201,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         MC_2,      KC_TAB,    KC_Q,      KC_W,      KC_E,      KC_R,      KC_T,      KC_Y,      KC_U,      KC_I,      KC_O,      KC_P,      KC_LBRC,   KC_RBRC,   KC_BSLS,              KC_HOME,
         KC_CAPS,   KC_ESC,    KC_A,      _S,        _D🪟,      _F,        _G🪟,      _H🪟,      _J,        _K🪟,      _L,        KC_SCLN,   KC_QUOT,              KC_ENT,               KC_END,
         MC_4,      KC_LSFT,              KC_Z,      KC_X,      KC_C,      KC_V,      KC_B,      KC_NUBS,   KC_N,      KC_M,      KC_COMM,   KC_DOT,    RSFT_T(KC_SLSH),   KC_RSFT,   KC_UP,
-        MC_5,      KC_LWIN,   KC_LALT,              T1LFT🪟,   T2LFT🪟,   T3LFT🪟,                         T2RGT,                T1RGT,     T0RGT🪟,              KC_LEFT,   KC_DOWN,   KC_RGHT
+        MC_5,      KC_LWIN,   KC_LALT,              T1LFT🪟,   T2LFT🪟,   T3LFT🪟,                         T2RGT🪟,              T1RGT🪟,   T0RGT🪟,              KC_LEFT,   KC_DOWN,   KC_RGHT
     ),
 
     [MAC_FN] = LAYOUT_ansi_90(
@@ -308,7 +312,8 @@ bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         case T1LFT🪟:
         case T1LFT🍏:
-        case T1RGT:
+        case T1RGT🪟:
+        case T1RGT🍏:
             return true;
         default:
             return false;
