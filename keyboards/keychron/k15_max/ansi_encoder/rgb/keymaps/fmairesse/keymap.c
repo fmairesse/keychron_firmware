@@ -90,11 +90,13 @@ tap_dance_action_t tap_dance_actions[] = {
 #define PSCR🍏   LCTL(LSFT(LGUI(KC_4)))
 #define HOME🍏   LCMD(KC_LEFT)
 #define END🍏    LCMD(KC_RIGHT)
-#define EXPSEL🍏 LCTL(LSFT(LCMD(KC_RIGHT)))   // Expand selection
-#define SHRSEL🍏 LCTL(LSFT(LCMD(KC_LEFT)))    // Shrink selection
-#define MTCGBR🍏 LCMD(LSFT(KC_BACKSLASH))     // Matching bracket
-#define FOLD🍏   LALT(LCMD(KC_LEFT_BRACKET))  // Fold
-#define UNFOLD🍏 LALT(LCMD(KC_RIGHT_BRACKET)) // Unfold
+#define EXPSEL🍏 LCTL(LSFT(LCMD(KC_RIGHT))) // Expand selection
+#define SHRSEL🍏 LCTL(LSFT(LCMD(KC_LEFT)))  // Shrink selection
+#define MTCGBR🍏 LCMD(LSFT(KC_BACKSLASH))   // Matching bracket
+#define FOLD🍏   LCAG(KC_LEFT_BRACKET)      // Fold
+#define UNFOLD🍏 LCAG(KC_RIGHT_BRACKET)     // Unfold
+#define CLCUUP🍏 LCS(KC_UP)                 // Clone cursor above
+#define CLCUDN🍏 LCS(KC_DOWN)               // Clone cursor below
 
 // Left alphas
 #define _S       LALT_T(KC_S)
@@ -231,7 +233,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
     [MAC_NAV] = LAYOUT_ansi_90(
         _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,              _______,
-        _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,   SHRSEL🍏,  EXPSEL🍏,  _______,              KC_PGUP,
+        _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,   _______,   CLCUUP🍏,  CLCUDN🍏,  SHRSEL🍏,EXPSEL🍏,  _______,              KC_PGUP,
         _______,   _______,   C(S(TAB)), C(TAB),    A(TAB),    KC_LPAD,   SPTL🍏,    KC_PGUP,   HOME🍏,    KC_UP,     END🍏,     KC_ESC,    FOLD🍏,    UNFOLD🍏,  MTCGBR🍏,             _______,
         _______,   _______,   KC_4,      KC_3,      KC_2,      KC_1,      KC_0,      KC_PGDN,   KC_LEFT,   KC_DOWN,   KC_RGHT,   KC_TAB,    _______,              _______,              _______,
         _______,   _______,              XXXXXXX,   XXXXXXX,   BAK🍏,     FWD🍏,     KC_CAPS,   XXXXXXX,   NVLK🍏,    A(KC_LEFT),SELLINE,   A(KC_RGHT),S(KC_TAB), _______,   S(KC_UP),
